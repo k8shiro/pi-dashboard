@@ -122,6 +122,9 @@ pi-dashboard/
 #### 6. マージ
 - **PRのマージはGitHub上で人間が行う**
 - Claude Codeは自動マージを行わない
+- **マージ方法: Squash merge を使用**
+  - コミット履歴を1つにまとめてマージ
+  - mainブランチの履歴を綺麗に保つ
 - レビュー後、問題なければGitHub UIからマージ
 
 #### Claude Codeへの指示例
