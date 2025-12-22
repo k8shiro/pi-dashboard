@@ -61,11 +61,41 @@ pi-dashboard/
   - アプリケーション全体のライフサイクルを制御
 
 ### 画面クラスの実装ルール
-各画面ファイルは以下の構造を持つ：
-- 画面を表す独立したクラスを定義
-- `__init__`メソッドでTkinterのルートウィンドウを受け取る
-- 画面の描画と更新ロジックを実装
-- 必要に応じてクリーンアップメソッドを提供
+
+#### Screen Protocol（構造的部分型）
+すべての画面クラスは `screen_protocol.py` で定義された Screen Protocol に準拠する：
+
+```python
+# src/screen_protocol.py
+from typing import Protocol
+import tkinter as tk
+
+class Screen(Protocol):
+    root: tk.Tk
+    def __init__(self, root: tk.Tk) -> None: ...
+    def cleanup(self) -> None: ...
+```
+
+**重要**:
+- **継承は不要** - Protocolは構造的部分型（Duck typing + 型安全性）
+- 必要なメソッドを実装するだけで、型チェッカーが検証
+- Python 3.8+ の現代的な設計パターン
+
+#### 必須実装
+各画面クラスは以下を実装する：
+- `__init__(self, root: tk.Tk) -> None`: 画面の初期化
+- `cleanup(self) -> None`: 画面のクリーンアップ処理（タイマーキャンセル、ウィジェット破棄など）
+
+#### プライベートメソッドの命名規則
+- **外部から呼ばれないメソッド**: 先頭にアンダースコア `_` を付ける（PEP 8準拠）
+  - 例: `_update_time()`, `_refresh_data()`
+- **公開API**: `cleanup()` など、main.pyや他のクラスから呼ばれるメソッド
+- **内部実装**: クラス内部でのみ使用されるメソッドは必ずプライベート化する
+
+#### 型ヒント
+- すべてのメソッドに型ヒントを付ける
+- 属性にも型ヒントを付ける
+- `from typing import Optional` などを適切に使用
 
 ## 開発・実行コマンド
 

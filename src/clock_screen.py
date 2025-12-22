@@ -7,19 +7,21 @@
 
 import tkinter as tk
 from datetime import datetime
+from typing import Optional
 
 
 class ClockScreen:
-    """時計表示画面クラス"""
+    """時計表示画面クラス（Screen Protocolに準拠）"""
 
-    def __init__(self, root):
+    def __init__(self, root: tk.Tk) -> None:
         """
         初期化メソッド
 
         Args:
             root: Tkinterのルートウィンドウ
         """
-        self.root = root
+        self.root: tk.Tk = root
+        self.update_timer_id: Optional[str] = None
 
         # 背景色を設定
         self.root.configure(bg='black')
@@ -46,15 +48,12 @@ class ClockScreen:
         )
         self.date_label.pack()
 
-        # 更新タイマーID（クリーンアップ用）
-        self.update_timer_id = None
-
         # 時刻の更新を開始
-        self.update_time()
+        self._update_time()
 
-    def update_time(self):
+    def _update_time(self) -> None:
         """
-        時刻を更新するメソッド
+        時刻を更新するメソッド（内部用）
         1秒ごとに呼び出される
         """
         now = datetime.now()
@@ -71,9 +70,9 @@ class ClockScreen:
         self.date_label.config(text=date_string)
 
         # 1000ミリ秒（1秒）後に再度このメソッドを呼び出す
-        self.update_timer_id = self.root.after(1000, self.update_time)
+        self.update_timer_id = self.root.after(1000, self._update_time)
 
-    def cleanup(self):
+    def cleanup(self) -> None:
         """
         画面のクリーンアップ処理
         画面切り替え時に呼び出される
