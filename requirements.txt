@@ -1,0 +1,14 @@
+# Pi Dashboard の依存パッケージ
+#
+# 推奨インストール方法: apt（システムパッケージ）
+#   sudo apt install python3-psutil
+#
+# 理由:
+# - venv/uvは使用しない方針（tkinterの日本語フォント問題のため）
+# - システムパッケージとして安定性が高い
+#
+# 代替方法（非推奨）:
+#   pip3 install --break-system-packages -r requirements.txt
+
+# システム情報取得用
+psutil>=5.9.0

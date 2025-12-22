@@ -102,10 +102,18 @@ class Screen(Protocol):
 - **アプリケーション実行**: `python3.11 src/main.py`
 - **依存関係インストール**:
   ```bash
+  # Python 3.11 と Tkinter
   sudo add-apt-repository ppa:deadsnakes/ppa
   sudo apt update
   sudo apt install python3.11 python3.11-tk
+
+  # Python パッケージ（apt推奨）
+  sudo apt install python3-psutil
   ```
+
+  **注意**: pipではなくaptを使用する
+  - 理由: venv/uvは使用しない方針（tkinterの日本語フォント問題）
+  - `requirements.txt`は依存関係の記録用
 
 ## GitHub連携
 

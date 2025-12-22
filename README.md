@@ -28,6 +28,9 @@ sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
 sudo apt install python3.11 python3.11-tk
 
+# Python パッケージのインストール
+sudo apt install python3-psutil
+
 # 日本語フォントのインストール（未インストールの場合）
 sudo apt install -y fonts-noto-cjk fonts-noto-cjk-extra
 ```
