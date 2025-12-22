@@ -1,0 +1,85 @@
+#!/usr/bin/env python3.11
+# -*- coding: utf-8 -*-
+"""
+Pi Dashboard - メインアプリケーション
+ページのループ管理を行う
+"""
+
+import tkinter as tk
+from clock_screen import ClockScreen
+
+
+class PiDashboard:
+    """Pi Dashboard メインアプリケーションクラス"""
+
+    def __init__(self):
+        """アプリケーションの初期化"""
+        # Tkinterルートウィンドウの作成
+        self.root = tk.Tk()
+        self.root.title("Pi Dashboard")
+
+        # フルスクリーン設定（Escキーで終了可能）
+        self.root.attributes('-fullscreen', True)
+        self.root.bind('<Escape>', lambda e: self.quit_app())
+
+        # 現在の画面
+        self.current_screen = None
+
+        # 画面リスト（今後追加予定: ニュース、天気、メモ）
+        self.screens = [
+            ClockScreen  # 時計画面
+            # 今後追加: NewsScreen, WeatherScreen, MemoScreen
+        ]
+
+        # 現在の画面インデックス
+        self.current_screen_index = 0
+
+        # 画面切り替え間隔（ミリ秒） - 現在は時計のみなので切り替えなし
+        # 今後、複数画面になったら有効化
+        # self.screen_switch_interval = 10000  # 10秒
+
+        # 最初の画面を表示
+        self.show_next_screen()
+
+    def show_next_screen(self):
+        """次の画面を表示"""
+        # 現在の画面をクリーンアップ
+        if self.current_screen is not None:
+            if hasattr(self.current_screen, 'cleanup'):
+                self.current_screen.cleanup()
+
+        # 次の画面を表示
+        ScreenClass = self.screens[self.current_screen_index]
+        self.current_screen = ScreenClass(self.root)
+
+        # 画面インデックスを更新（循環）
+        self.current_screen_index = (self.current_screen_index + 1) % len(self.screens)
+
+        # 複数画面がある場合は、一定時間後に次の画面に切り替え
+        # 現在は時計画面のみなので、切り替えは行わない
+        # if len(self.screens) > 1:
+        #     self.root.after(self.screen_switch_interval, self.show_next_screen)
+
+    def quit_app(self):
+        """アプリケーションを終了"""
+        # 現在の画面をクリーンアップ
+        if self.current_screen is not None:
+            if hasattr(self.current_screen, 'cleanup'):
+                self.current_screen.cleanup()
+
+        self.root.quit()
+        self.root.destroy()
+
+    def run(self):
+        """アプリケーションを実行"""
+        self.root.mainloop()
+
+
+def main():
+    """メイン関数"""
+    app = PiDashboard()
+    app.run()
+
+
+if __name__ == '__main__':
+    main()
