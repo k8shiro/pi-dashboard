@@ -79,11 +79,56 @@ pi-dashboard/
 
 ## GitHub連携
 
-- **Issue操作**: GitHubのissue操作（一覧取得、作成、更新など）は、MCPサーバー経由で行う
+### Issue操作
+- GitHubのissue操作（一覧取得、作成、更新など）は、MCPサーバー経由で行う
   - Claude CodeのGitHub MCPツールを使用する
   - `gh` コマンドではなくMCPツールを優先する
-- **Issueフォーマット**: issue作成時は `.github/ISSUE_TEMPLATE.md` で定義されたフォーマットに従う
+
+### Issueフォーマット
+- issue作成時は `.github/ISSUE_TEMPLATE.md` で定義されたフォーマットに従う
   - 概要、目的、実装詳細、受け入れ基準を明確に記載する
   - 詳細は [.github/ISSUE_TEMPLATE.md](.github/ISSUE_TEMPLATE.md) を参照
+
+### 開発ワークフロー
+
+すべての機能追加・変更は以下のワークフローに従う：
+
+#### 1. Issue作成
+- 機能追加や変更の前に、必ずissueを作成する
+- `.github/ISSUE_TEMPLATE.md` のフォーマットに従う
+- MCPツールを使用してissueを作成
+
+#### 2. ブランチ作成
+- ブランチ命名規則: `feature/issue-{番号}-{説明}`
+  - 例: `feature/issue-1-clock-screen`
+  - issue番号を必ず含める
+  - 説明は簡潔に（ケバブケース）
+
+#### 3. 実装
+- issueの受け入れ基準を満たすように実装
+- アーキテクチャとコーディング規約に従う
+
+#### 4. コミット
+- コミットメッセージにissue番号を含める
+  - 例: `現在時刻表示画面の実装 (#1)`
+- Claude Code の署名を含める
+
+#### 5. Push & PR作成
+- ブランチをリモートにpush: `git push -u origin feature/issue-{番号}-{説明}`
+- MCPツールを使用してPRを作成
+- PRのタイトルにissue番号を含める
+- PR本文に `Closes #{番号}` を記載（自動クローズ用）
+
+#### 6. マージ
+- **PRのマージはGitHub上で人間が行う**
+- Claude Codeは自動マージを行わない
+- レビュー後、問題なければGitHub UIからマージ
+
+#### Claude Codeへの指示例
+```
+「〇〇機能のissueを作成して」
+「issue #X を実装して」
+「ブランチを切ってPRを出して（マージは人間が行う）」
+```
 
 
