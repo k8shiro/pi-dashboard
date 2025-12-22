@@ -32,10 +32,47 @@ sudo apt install python3.11 python3.11-tk
 sudo apt install -y fonts-noto-cjk fonts-noto-cjk-extra
 ```
 
-### 実行方法
+## 使い方
+
+### アプリケーションの起動
 
 ```bash
 python3.11 src/main.py
+```
+
+アプリケーションはフルスクリーンで起動します。
+
+### 操作方法
+
+- **終了**: `Esc` キーを押す
+- **画面切り替え**: 自動で切り替わります（複数画面実装時）
+
+### 現在実装されている画面
+
+#### 1. 時計画面
+現在時刻と日付を表示します。
+
+- **時刻表示**: HH:MM:SS 形式（24時間表記）
+- **日付表示**: YYYY年MM月DD日（曜日）形式
+- **自動更新**: 1秒ごとに更新
+
+## トラブルシューティング
+
+### フルスクリーンから抜けられない
+`Esc` キーを押してアプリケーションを終了してください。
+
+### 日本語が表示されない
+日本語フォントがインストールされているか確認してください。
+
+```bash
+sudo apt install -y fonts-noto-cjk fonts-noto-cjk-extra
+```
+
+### Tkinterが見つからない
+python3-tk がインストールされているか確認してください。
+
+```bash
+sudo apt install python3.11-tk
 ```
 
 ## 機能
