@@ -6,16 +6,18 @@ Pi Dashboard - メインアプリケーション
 """
 
 import tkinter as tk
+from typing import Optional
+from screen_protocol import Screen
 from clock_screen import ClockScreen
 
 
 class PiDashboard:
     """Pi Dashboard メインアプリケーションクラス"""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """アプリケーションの初期化"""
         # Tkinterルートウィンドウの作成
-        self.root = tk.Tk()
+        self.root: tk.Tk = tk.Tk()
         self.root.title("Pi Dashboard")
 
         # フルスクリーン設定（Escキーで終了可能）
@@ -23,16 +25,17 @@ class PiDashboard:
         self.root.bind('<Escape>', lambda e: self.quit_app())
 
         # 現在の画面
-        self.current_screen = None
+        self.current_screen: Optional[Screen] = None
 
         # 画面リスト（今後追加予定: ニュース、天気、メモ）
-        self.screens = [
+        # Screen Protocolに準拠した画面クラスのリスト
+        self.screens: list[type[Screen]] = [
             ClockScreen  # 時計画面
             # 今後追加: NewsScreen, WeatherScreen, MemoScreen
         ]
 
         # 現在の画面インデックス
-        self.current_screen_index = 0
+        self.current_screen_index: int = 0
 
         # 画面切り替え間隔（ミリ秒） - 現在は時計のみなので切り替えなし
         # 今後、複数画面になったら有効化
@@ -41,12 +44,11 @@ class PiDashboard:
         # 最初の画面を表示
         self.show_next_screen()
 
-    def show_next_screen(self):
+    def show_next_screen(self) -> None:
         """次の画面を表示"""
         # 現在の画面をクリーンアップ
         if self.current_screen is not None:
-            if hasattr(self.current_screen, 'cleanup'):
-                self.current_screen.cleanup()
+            self.current_screen.cleanup()
 
         # 次の画面を表示
         ScreenClass = self.screens[self.current_screen_index]
@@ -60,22 +62,21 @@ class PiDashboard:
         # if len(self.screens) > 1:
         #     self.root.after(self.screen_switch_interval, self.show_next_screen)
 
-    def quit_app(self):
+    def quit_app(self) -> None:
         """アプリケーションを終了"""
         # 現在の画面をクリーンアップ
         if self.current_screen is not None:
-            if hasattr(self.current_screen, 'cleanup'):
-                self.current_screen.cleanup()
+            self.current_screen.cleanup()
 
         self.root.quit()
         self.root.destroy()
 
-    def run(self):
+    def run(self) -> None:
         """アプリケーションを実行"""
         self.root.mainloop()
 
 
-def main():
+def main() -> None:
     """メイン関数"""
     app = PiDashboard()
     app.run()
