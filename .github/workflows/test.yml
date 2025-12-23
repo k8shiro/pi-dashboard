@@ -1,0 +1,23 @@
+name: Tests
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk python3-psutil
+          pip install pytest
+      - name: Run tests with virtual display
+        run: |
+          # Xvfbで仮想ディスプレイを起動してTkinterテストを実行
+          sudo apt-get install -y xvfb
+          xvfb-run -a pytest tests/ -v

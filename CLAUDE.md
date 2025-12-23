@@ -172,4 +172,146 @@ class Screen(Protocol):
 「ブランチを切ってPRを出して（マージは人間が行う）」
 ```
 
+## テスト方針
+
+### テスト戦略
+
+すべてのコードは品質保証のため、以下のテスト・チェックを実施する：
+- **ユニットテスト**: 各画面クラスの機能と表示内容をテスト
+- **型チェック**: mypyによる静的型チェック
+- **コード品質**: flake8によるPEP8準拠チェック
+- **CI/CD**: GitHub Actionsで自動実行
+
+### テストツール
+
+- **pytest**: ユニットテストフレームワーク
+- **mypy**: 静的型チェッカー
+- **flake8**: PEP8コードスタイルチェッカー
+- **xvfb**: CI環境でのTkinter仮想ディスプレイ
+
+### テスト実行コマンド
+
+```bash
+# ユニットテスト実行
+pytest tests/ -v
+
+# 型チェック
+mypy src/ --ignore-missing-imports
+
+# PEP8チェック
+flake8 src/ tests/ --max-line-length=100
+
+# すべて実行
+pytest tests/ -v && mypy src/ --ignore-missing-imports && flake8 src/ tests/ --max-line-length=100
+```
+
+### テストディレクトリ構造
+
+```
+tests/
+├── test_main.py               # PiDashboardメインアプリケーションのテスト
+├── test_clock_screen.py       # ClockScreenのテスト
+├── test_host_status_screen.py # HostStatusScreenのテスト
+└── test_*.py                  # 今後追加される画面のテスト
+```
+
+### 画面クラスのテスト方針
+
+各画面クラス（`***Screen`）のテストでは以下をカバーする：
+
+#### 1. 基本機能テスト
+- **インスタンス化**: 画面クラスが正常にインスタンス化できる
+- **cleanup()**: cleanup()メソッドが正常に動作する
+- **Protocol準拠**: Screen Protocolに準拠している
+
+#### 2. 表示内容テスト
+Tkinterウィジェットのテキストを直接取得してテストする：
+```python
+# ラベルのテキストを取得
+text = label.cget('text')  # または label['text']
+
+# フォーマットや内容を検証
+assert re.match(r'\d{2}:\d{2}:\d{2}', text)  # 時刻形式
+assert text != ""  # 空でないことを確認
+```
+
+**重要**: ログ出力は不要 - ウィジェットプロパティを直接読み取る
+
+#### 3. テスト例
+
+```python
+# tests/test_clock_screen.py
+import tkinter as tk
+import re
+from clock_screen import ClockScreen
+
+def test_clock_screen_displays_time():
+    """時計画面が時刻をHH:MM:SS形式で表示する"""
+    root = tk.Tk()
+    screen = ClockScreen(root)
+
+    # time_labelのテキストを取得
+    time_text = screen.time_label.cget('text')
+
+    # HH:MM:SS形式かチェック
+    assert re.match(r'\d{2}:\d{2}:\d{2}', time_text)
+
+    screen.cleanup()
+    root.destroy()
+```
+
+### テスト対象
+
+#### ClockScreen
+- 時刻が `HH:MM:SS` 形式で表示される
+- 日付が `YYYY年MM月DD日` 形式で表示される
+- 曜日が表示される（月, 火, 水, 木, 金, 土, 日）
+
+#### HostStatusScreen
+- ホスト名が表示される
+- IPアドレスが表示される（形式チェックまたは「取得不可」）
+- インターネット接続状態が表示される（「接続」「切断」「不明」）
+- CPU使用率が `XX.X%` 形式で表示される
+- メモリ使用率が表示される（パーセンテージとバイト数）
+- ディスク使用率が表示される（パーセンテージとバイト数）
+- 稼働時間が表示される
+
+### CI/CD
+
+GitHub Actionsで以下のワークフローを自動実行：
+
+#### テストワークフロー (`.github/workflows/test.yml`)
+- PRとpush時に自動実行
+- xvfbで仮想ディスプレイを起動してTkinterテストを実行
+- すべてのテストがパスすることを確認
+
+#### Lintワークフロー (`.github/workflows/lint.yml`)
+- PRとpush時に自動実行
+- **mypy**: 型チェック（`src/` ディレクトリ）
+- **flake8**: PEP8準拠チェック（`src/`, `tests/` ディレクトリ）
+
+### コーディング規約
+
+#### PEP8準拠
+- 最大行長: 100文字
+- flake8設定: `.flake8` ファイルで管理
+- W503（バイナリ演算子前の改行）は許容
+
+#### 型ヒント
+- すべての関数・メソッドに型ヒントを付ける
+- 属性にも型ヒントを付ける
+- mypyで型チェックを実施（`--ignore-missing-imports`）
+
+### 開発用依存関係
+
+開発用パッケージは `requirements.txt` に記載：
+```
+# テスト・Lint用
+pytest>=7.0.0
+mypy>=1.0.0
+flake8>=6.0.0
+```
+
+**注意**: 実行用パッケージ（psutilなど）はaptでインストールし、開発用パッケージ（pytest, mypy, flake8）はpipでインストールする。
+
 

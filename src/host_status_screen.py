@@ -10,7 +10,7 @@ import psutil
 import socket
 import subprocess
 import platform
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Optional
 
 
@@ -141,12 +141,20 @@ class HostStatusScreen:
 
         # メモリ使用率
         memory = psutil.virtual_memory()
-        memory_text = f"{memory.percent:.1f}% ({self._format_bytes(memory.used)} / {self._format_bytes(memory.total)})"
+        memory_text = (
+            f"{memory.percent:.1f}% "
+            f"({self._format_bytes(memory.used)} / "
+            f"{self._format_bytes(memory.total)})"
+        )
         self.memory_label.config(text=memory_text)
 
         # ディスク使用率
         disk = psutil.disk_usage('/')
-        disk_text = f"{disk.percent:.1f}% ({self._format_bytes(disk.used)} / {self._format_bytes(disk.total)})"
+        disk_text = (
+            f"{disk.percent:.1f}% "
+            f"({self._format_bytes(disk.used)} / "
+            f"{self._format_bytes(disk.total)})"
+        )
         self.disk_label.config(text=disk_text)
 
         # CPU温度
@@ -248,11 +256,12 @@ class HostStatusScreen:
         Returns:
             フォーマットされた文字列
         """
+        value = float(bytes)
         for unit in ['B', 'KB', 'MB', 'GB', 'TB']:
-            if bytes < 1024.0:
-                return f"{bytes:.1f}{unit}"
-            bytes /= 1024.0
-        return f"{bytes:.1f}PB"
+            if value < 1024.0:
+                return f"{value:.1f}{unit}"
+            value /= 1024.0
+        return f"{value:.1f}PB"
 
     def cleanup(self) -> None:
         """
