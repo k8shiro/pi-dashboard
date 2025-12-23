@@ -1,0 +1,12 @@
+[flake8]
+max-line-length = 100
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    venv
+ignore =
+    # W503: line break before binary operator (PEP8では許容)
+    W503,
+    # W504: line break after binary operator (W503と矛盾するため許容)
+    W504

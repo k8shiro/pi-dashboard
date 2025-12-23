@@ -78,6 +78,42 @@ python3-tk がインストールされているか確認してください。
 sudo apt install python3.11-tk
 ```
 
+## テスト
+
+### テスト実行
+
+```bash
+# ユニットテスト実行
+pytest tests/ -v
+
+# 型チェック
+mypy src/ --ignore-missing-imports
+
+# PEP8チェック
+flake8 src/ tests/ --max-line-length=100
+
+# すべて実行
+pytest tests/ -v && mypy src/ --ignore-missing-imports && flake8 src/ tests/ --max-line-length=100
+```
+
+### 開発用パッケージのインストール
+
+```bash
+# pipでインストール
+pip install pytest mypy flake8
+
+# または、requirements.txtから一括インストール（開発用依存関係も含む）
+pip install -r requirements.txt
+```
+
+### CI/CD
+
+GitHub Actionsで以下のワークフローを自動実行：
+- **Tests**: PR/push時にユニットテストを自動実行
+- **Lint**: PR/push時にmypy（型チェック）とflake8（PEP8チェック）を自動実行
+
+ワークフローの詳細は `.github/workflows/` を参照してください。
+
 ## 機能
 
 検討中

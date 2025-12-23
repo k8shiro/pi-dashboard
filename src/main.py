@@ -6,17 +6,26 @@ Pi Dashboard - メインアプリケーション
 """
 
 import tkinter as tk
+import logging
 from typing import Optional
 from screen_protocol import Screen
 from clock_screen import ClockScreen
 from host_status_screen import HostStatusScreen
 
+# ロガーの設定
+logger = logging.getLogger(__name__)
+
 
 class PiDashboard:
     """Pi Dashboard メインアプリケーションクラス"""
 
-    def __init__(self) -> None:
-        """アプリケーションの初期化"""
+    def __init__(self, screen_switch_interval: int = 10000) -> None:
+        """
+        アプリケーションの初期化
+
+        Args:
+            screen_switch_interval: 画面切り替え間隔（ミリ秒）、デフォルト10秒
+        """
         # Tkinterルートウィンドウの作成
         self.root: tk.Tk = tk.Tk()
         self.root.title("Pi Dashboard")
@@ -40,7 +49,7 @@ class PiDashboard:
         self.current_screen_index: int = 0
 
         # 画面切り替え間隔（ミリ秒）
-        self.screen_switch_interval: int = 10000  # 10秒
+        self.screen_switch_interval: int = screen_switch_interval
 
         # 最初の画面を表示
         self.show_next_screen()
@@ -54,6 +63,10 @@ class PiDashboard:
         # 次の画面を表示
         ScreenClass = self.screens[self.current_screen_index]
         self.current_screen = ScreenClass(self.root)
+
+        # 画面切り替えをログ出力
+        logger.info(f"Screen displayed: index={self.current_screen_index}, "
+                    f"class={ScreenClass.__name__}")
 
         # 画面インデックスを更新（循環）
         self.current_screen_index = (self.current_screen_index + 1) % len(self.screens)
