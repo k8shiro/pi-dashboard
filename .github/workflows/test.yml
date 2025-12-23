@@ -14,8 +14,8 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y python3-tk python3-psutil
-          pip install pytest
+          sudo apt-get install -y python3-tk
+          pip install pytest psutil
       - name: Run tests with virtual display
         run: |
           # Xvfbで仮想ディスプレイを起動してTkinterテストを実行
